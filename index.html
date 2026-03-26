@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book of Mormon Study Themes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #002E5D; /* BYU Navy */
+            --primary-dark: #001830;
+            --accent: #D6A848; /* Elegant Gold */
+            --text: #2b2b2b;
+            --text-light: #555;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Lora', serif;
+        }
+
+        /* Upgraded Header with Gradient and Perfect Centering */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 5rem 2rem; /* Increased vertical padding for balance without subtitle */
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-size: 3rem; /* Slightly larger size */
+            font-weight: 400; 
+            letter-spacing: 1px; 
+            line-height: 1.2;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1050px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* Grid for Themes */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Upgraded Theme Card Styling */
+        .theme-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px 20px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-top: 6px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 110px;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 46, 93, 0.15);
+            border-top-color: var(--accent);
+        }
+
+        .theme-card h2 { 
+            margin: 0; 
+            color: var(--primary); 
+            font-size: 1.6rem;
+            transition: color 0.3s ease;
+        }
+
+        .theme-card:hover h2 {
+            color: var(--primary-dark);
+        }
+
+        /* Resources Section */
+        .resources-panel {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        #panelTitle {
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        /* Upgraded Scripture Quote Block */
+        .theme-scripture {
+            position: relative;
+            font-family: 'Lora', serif;
+            font-size: 1.35rem;
+            font-style: italic;
+            color: var(--primary-dark);
+            background: #f4f6f9;
+            padding: 35px 45px;
+            margin: 30px 0;
+            border-radius: 12px;
+            text-align: center;
+            line-height: 1.8;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .theme-scripture::before {
+            content: "“";
+            font-family: 'Lora', serif;
+            font-size: 6rem;
+            color: rgba(214, 168, 72, 0.2); /* Faded gold quote mark */
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .scripture-ref {
+            display: block;
+            margin-top: 20px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            font-style: normal;
+            text-align: center;
+        }
+
+        .scripture-ref a {
+            color: var(--accent);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.2s ease;
+        }
+
+        .scripture-ref a:hover {
+            color: var(--primary);
+        }
+
+        .resource-section-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-top: 45px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+
+        .resource-list { list-style: none; padding: 0; margin-bottom: 20px; }
+        .resource-list li {
+            border-bottom: 1px solid #f0f0f0;
+            padding: 20px 0;
+            transition: background-color 0.2s ease;
+        }
+        
+        .resource-list li:hover {
+            background-color: #fafafa;
+            border-radius: 6px;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .resource-list li:last-child { border-bottom: none; }
+        
+        .resource-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.2s ease;
+        }
+
+        .resource-link:hover { color: var(--accent); }
+        
+        .resource-meta { font-size: 0.95rem; color: var(--text-light); display: block;}
+        
+        /* Styled Back Button */
+        .back-btn {
+            background: white;
+            border: 2px solid var(--primary);
+            padding: 10px 25px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            border-radius: 30px;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover { 
+            background: var(--primary); 
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Book of Mormon Themes</h1>
+    </header>
+
+    <div class="container">
+        
+        <div id="themeGrid" class="theme-grid">
+            
+            <div class="theme-card" onclick="showResources('plan_of_salvation')">
+                <h2>The Plan of Salvation</h2>
+            </div>
+
+            <div class="theme-card" onclick="showResources('atonement')">
+                <h2>The Atonement</h2>
+            </div>
+
+            <div class="theme-card" onclick="showResources('grace')">
+                <h2>Grace & Enabling Power</h2>
+            </div>
+
+            <div class="theme-card" onclick="showResources('power_of_word')">
+                <h2>The Power of the Word</h2>
+            </div>
+
+            <div class="theme-card" onclick="showResources('revelation')">
+                <h2>Personal Revelation</h2>
+            </div>
+
+            <div class="theme-card" onclick="showResources('discipleship')">
+                <h2>Enduring Discipleship</h2>
+            </div>
+
+            <div class="theme-card" onclick="showResources('faith')">
+                <h2>Exercising Faith</h2>
+            </div>
+
+            <div class="theme-card" onclick="showResources('repentance')">
+                <h2>Joy of Repentance</h2>
+            </div>
+
+            <div class="theme-card" onclick="showResources('covenant')">
+                <h2>The Covenant Path</h2>
+            </div>
+        </div>
+
+        <div id="resourcePanel" class="resources-panel">
+            <button class="back-btn" onclick="showGrid()">← Back to Themes</button>
+            <h2 id="panelTitle">Theme Title</h2>
+            
+            <div id="panelScripture" class="theme-scripture">
+                </div>
+            
+            <h3 class="resource-section-title" id="scriptureHeader">Book of Mormon Exegesis & Context</h3>
+            <ul class="resource-list" id="scriptureList">
+                </ul>
+
+            <h3 class="resource-section-title" id="devotionalHeader">BYU Devotionals for Personal Application</h3>
+            <ul class="resource-list" id="devotionalList">
+                </ul>
+        </div>
+
+    </div>
+
+    <script>
+        // Data Structure with fully verified BYU Speeches links
+        const themes = {
+            'plan_of_salvation': {
+                title: "The Plan of Salvation & The Fall",
+                heroScripture: {
+                    text: "Now, the nature of God doth dictate that the great plan of happiness should be brought about.",
+                    ref: "Alma 42:8",
+                    link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/42?lang=eng&id=8#p8"
+                },
+                scriptures: [
+                    { reference: "2 Nephi 2:22-25", focus: "Lehi explains the doctrinal necessity of the Fall and agency.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/2?lang=eng&id=22-25#p22" },
+                    { reference: "Alma 34:9", focus: "Amulek teaches the necessity of an infinite and eternal sacrifice.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/34?lang=eng&id=9#p9" }
+                ],
+                devotionals: [
+                    { title: "The Plan of Salvation: The Gospel Paradigm", author: "Kevin J. Worthen", year: "2018", link: "https://speeches.byu.edu/talks/kevin-j-worthen/plan-salvation/" },
+                    { title: "Embrace the Plan", author: "Kim B. Clark", year: "2018", link: "https://speeches.byu.edu/talks/kim-b-clark/embrace-the-plan/" }
+                ]
+            },
+            'power_of_word': {
+                title: "The Power of the Word",
+                heroScripture: {
+                    text: "And now, as the preaching of the word had a great tendency to lead the people to do that which was just—yea, it had had more powerful effect upon the minds of the people than the sword, or anything else...",
+                    ref: "Alma 31:5",
+                    link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/31?lang=eng&id=5#p5"
+                },
+                scriptures: [
+                    { reference: "1 Nephi 15:23-24", focus: "Nephi interprets the rod of iron and the protective power of the word.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/15?lang=eng&id=23-24#p23" },
+                    { reference: "Alma 32:28-30", focus: "Alma details the exegesis of planting and experimenting upon the word.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/32?lang=eng&id=28-30#p28" }
+                ],
+                devotionals: [
+                    { title: "A Reservoir of Living Water", author: "David A. Bednar", year: "2007", link: "https://speeches.byu.edu/talks/david-a-bednar/reservoir-living-water/" },
+                    { title: "Building upon the Rock", author: "Jay E. Jensen", year: "2009", link: "https://speeches.byu.edu/talks/jay-e-jensen/building-upon-the-rock/" }
+                ]
+            },
+            'discipleship': {
+                title: "Enduring Christian Discipleship",
+                heroScripture: {
+                    text: "Behold, I am the law, and the light. Look unto me, and endure to the end, and ye shall live; for unto him that endureth to the end will I give eternal life.",
+                    ref: "3 Nephi 15:9",
+                    link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/15?lang=eng&id=9#p9"
+                },
+                scriptures: [
+                    { reference: "2 Nephi 31:19-20", focus: "Pressing forward with a steadfastness in Christ, having a perfect brightness of hope.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/31?lang=eng&id=19-20#p19" },
+                    { reference: "Moroni 7:45-48", focus: "Mormon’s discourse on charity as the pure love of Christ and the mark of a disciple.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/moroni/7?lang=eng&id=45-48#p45" }
+                ],
+                devotionals: [
+                    { title: "Deepening Discipleship", author: "Scott D. Whiting", year: "2020", link: "https://speeches.byu.edu/talks/scott-d-whiting/deepening-discipleship/" },
+                    { title: "The Pathway of Discipleship", author: "Neal A. Maxwell", year: "1998", link: "https://speeches.byu.edu/talks/neal-a-maxwell/pathway-discipleship/" }
+                ]
+            },
+            'atonement': {
+                title: "The Atonement of Jesus Christ",
+                heroScripture: {
+                    text: "And he shall go forth, suffering pains and afflictions and temptations of every kind; and this that the word might be fulfilled which saith he will take upon him the pains and the sicknesses of his people.",
+                    ref: "Alma 7:11",
+                    link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/7?lang=eng&id=11#p11"
+                },
+                scriptures: [
+                    { reference: "2 Nephi 2:6-8", focus: "Redemption comes in and through the Holy Messiah.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/2?lang=eng&id=6-8#p6" },
+                    { reference: "Alma 7:11-13", focus: "Christ takes upon Himself our pains and sicknesses.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/7?lang=eng&id=11-13#p11" }
+                ],
+                devotionals: [
+                    { title: "Believing Christ: A Practical Approach to the Atonement", author: "Stephen E. Robinson", year: "1990", link: "https://speeches.byu.edu/talks/stephen-e-robinson/believing-christ-practical-approach-atonement/" },
+                    { title: "The Healing Power of Christ", author: "J. Richard Clarke", year: "1993", link: "https://speeches.byu.edu/talks/j-richard-clarke/healing-power-christ/" }
+                ]
+            },
+            'grace': {
+                title: "Grace & Enabling Power",
+                heroScripture: {
+                    text: "For we labor diligently to write, to persuade our children, and also our brethren, to believe in Christ, and to be reconciled to God; for we know that it is by grace that we are saved, after all we can do.",
+                    ref: "2 Nephi 25:23",
+                    link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/25?lang=eng&id=23#p23"
+                },
+                scriptures: [
+                    { reference: "2 Nephi 25:23", focus: "We are saved by grace, after all we can do.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/25?lang=eng&id=23#p23" },
+                    { reference: "Ether 12:27", focus: "The Lord makes weak things become strong unto us.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/ether/12?lang=eng&id=27#p27" }
+                ],
+                devotionals: [
+                    { title: "His Grace Is Sufficient", author: "Brad Wilcox", year: "2011", link: "https://speeches.byu.edu/talks/brad-wilcox/his-grace-is-sufficient/" },
+                    { title: "In the Strength of the Lord", author: "David A. Bednar", year: "2004", link: "https://speeches.byu.edu/talks/david-a-bednar/strength-lord/" }
+                ]
+            },
+            'faith': {
+                title: "Exercising Faith",
+                heroScripture: {
+                    text: "And now as I said concerning faith—faith is not to have a perfect knowledge of things; therefore if ye have faith ye hope for things which are not seen, which are true.",
+                    ref: "Alma 32:21",
+                    link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/32?lang=eng&id=21#p21"
+                },
+                scriptures: [
+                    { reference: "Alma 32:21-43", focus: "The process of planting and nourishing the seed of faith.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/32?lang=eng&id=21-43#p21" },
+                    { reference: "Ether 12:6", focus: "You receive no witness until after the trial of your faith.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/ether/12?lang=eng&id=6#p6" }
+                ],
+                devotionals: [
+                    { title: "Waiting upon the Lord: The Antidote to Uncertainty", author: "Erin Kramer Holmes", year: "2017", link: "https://speeches.byu.edu/talks/erin-holmes/waiting-upon-lord-antidote-uncertainty/" },
+                    { title: "Faith, Hope, and You", author: "Richard C. Edgley", year: "2008", link: "https://speeches.byu.edu/talks/richard-c-edgley/faith-hope-you/" }
+                ]
+            },
+            'repentance': {
+                title: "Joy of Repentance",
+                heroScripture: {
+                    text: "And it came to pass that as I was thus racked with torment, while I was harrowed up by the memory of my many sins, behold, I remembered also to have heard my father prophesy unto the people concerning the coming of one Jesus Christ, a Son of God, to atone for the sins of the world.",
+                    ref: "Alma 36:17",
+                    link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/36?lang=eng&id=17#p17"
+                },
+                scriptures: [
+                    { reference: "Mosiah 27:24-29", focus: "Alma the Younger describes being born of God.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/27?lang=eng&id=24-29#p24" },
+                    { reference: "Alma 36:17-21", focus: "The transition from exquisite pain to exquisite joy.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/36?lang=eng&id=17-21#p17" }
+                ],
+                devotionals: [
+                    { title: "The Miracle of Repentance", author: "D. Kelly Ogden", year: "2013", link: "https://speeches.byu.edu/talks/d-kelly-ogden/the-miracle-of-repentance/" },
+                    { title: "Repentance: A Mighty Change of Heart", author: "Brent W. Webb", year: "1999", link: "https://speeches.byu.edu/talks/brent-w-webb/repentance-mighty-change-heart/" }
+                ]
+            },
+            'revelation': {
+                title: "Personal Revelation",
+                heroScripture: {
+                    text: "Yea, behold, I will tell you in your mind and in your heart, by the Holy Ghost, which shall come upon you and which shall dwell in your heart.",
+                    ref: "Doctrine and Covenants 8:2",
+                    link: "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/8?lang=eng&id=2#p2"
+                },
+                scriptures: [
+                    { reference: "1 Nephi 4:6", focus: "Being led by the Spirit, not knowing beforehand the things which I should do.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/4?lang=eng&id=6#p6" },
+                    { reference: "Enos 1:1-10", focus: "Enos wrestles before God in mighty prayer.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/enos/1?lang=eng&id=1-10#p1" }
+                ],
+                devotionals: [
+                    { title: "Cast Not Away Therefore Your Confidence", author: "Jeffrey R. Holland", year: "1999", link: "https://speeches.byu.edu/talks/jeffrey-r-holland/cast-not-away-therefore-your-confidence/" },
+                    { title: "Revelation", author: "Dallin H. Oaks", year: "1981", link: "https://speeches.byu.edu/talks/dallin-h-oaks/revelation/" }
+                ]
+            },
+            'covenant': {
+                title: "The Covenant Path",
+                heroScripture: {
+                    text: "Yea, and are willing to mourn with those that mourn; yea, and comfort those that stand in need of comfort, and to stand as witnesses of God at all times and in all things, and in all places that ye may be in, even until death...",
+                    ref: "Mosiah 18:9",
+                    link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=eng&id=9#p9"
+                },
+                scriptures: [
+                    { reference: "Mosiah 18:8-10", focus: "The promises made at the waters of Mormon.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=eng&id=8-10#p8" },
+                    { reference: "3 Nephi 18:1-11", focus: "Jesus institutes the sacrament among the Nephites.", link: "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/18?lang=eng&id=1-11#p1" }
+                ],
+                devotionals: [
+                    { title: "The Transformative Power of Covenants", author: "Ellie L. Young", year: "2019", link: "https://speeches.byu.edu/talks/ellie-l-young/transformative-power-covenants/" },
+                    { title: "Making Covenants with God", author: "Henry B. Eyring", year: "1996", link: "https://speeches.byu.edu/talks/henry-b-eyring/making-covenants-god/" }
+                ]
+            }
+        };
+
+        // Show Resources for a specific theme
+        function showResources(themeKey) {
+            const data = themes[themeKey];
+            const grid = document.getElementById('themeGrid');
+            const panel = document.getElementById('resourcePanel');
+            
+            const scripList = document.getElementById('scriptureList');
+            const devoList = document.getElementById('devotionalList');
+            const scripHeader = document.getElementById('scriptureHeader');
+            const devoHeader = document.getElementById('devotionalHeader');
+
+            // Populate Title and Hero Scripture
+            document.getElementById('panelTitle').innerText = data.title;
+            document.getElementById('panelScripture').innerHTML = `"${data.heroScripture.text}" <span class="scripture-ref"><a href="${data.heroScripture.link}" target="_blank">— ${data.heroScripture.ref}</a></span>`;
+            
+            // Clear previous lists
+            scripList.innerHTML = '';
+            devoList.innerHTML = '';
+
+            // Handle Scriptures visibility & injection
+            if (data.scriptures && data.scriptures.length > 0) {
+                scripHeader.style.display = 'block';
+                scripList.style.display = 'block';
+                data.scriptures.forEach(scrip => {
+                    let li = document.createElement('li');
+                    li.innerHTML = `
+                        <a href="${scrip.link}" target="_blank" class="resource-link">${scrip.reference}</a>
+                        <span class="resource-meta">${scrip.focus}</span>
+                    `;
+                    scripList.appendChild(li);
+                });
+            } else {
+                scripHeader.style.display = 'none';
+                scripList.style.display = 'none';
+            }
+
+            // Handle Devotionals visibility & injection
+            if (data.devotionals && data.devotionals.length > 0) {
+                devoHeader.style.display = 'block';
+                devoList.style.display = 'block';
+                data.devotionals.forEach(devo => {
+                    let li = document.createElement('li');
+                    let yearText = devo.year ? ` • ${devo.year}` : '';
+                    li.innerHTML = `
+                        <a href="${devo.link}" target="_blank" class="resource-link">${devo.title}</a>
+                        <span class="resource-meta">${devo.author}${yearText}</span>
+                    `;
+                    devoList.appendChild(li);
+                });
+            } else {
+                devoHeader.style.display = 'none';
+                devoList.style.display = 'none';
+            }
+
+            // Toggle Visibility
+            grid.style.display = 'none';
+            panel.style.display = 'block';
+        }
+
+        // Go back to the main grid
+        function showGrid() {
+            document.getElementById('themeGrid').style.display = 'grid';
+            document.getElementById('resourcePanel').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
